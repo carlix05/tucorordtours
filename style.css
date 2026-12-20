@@ -4204,3 +4204,7 @@ button:focus-visible {
             none;
     }
 }
+/* MEJORA DE LEGIBILIDAD: FORMULARIO SOLICITAR MI VIAJE */
+#formulario-solicitud-viaje .campo-formulario label {
+    color: #071923;
+}
