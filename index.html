@@ -22,6 +22,48 @@
         rel="stylesheet"
         href="style.css"
     >
+
+    <style>
+        .boton-solicitar-viaje {
+            display: inline-block;
+            margin: 18px auto 0;
+            padding: 14px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ddc49a, #c4a574);
+            color: #123b49;
+            font: inherit;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(7, 25, 35, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .boton-solicitar-viaje:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(7, 25, 35, 0.20);
+        }
+
+        .boton-solicitar-viaje:focus-visible {
+            outline: 3px solid #1b4b56;
+            outline-offset: 4px;
+        }
+
+        .encabezado-seccion #boton-solicitar-viaje {
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .encabezado-seccion #boton-solicitar-viaje:hover {
+            transform: translate(-50%, -2px);
+        }
+
+        .formulario-solicitud-contenido[hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 
@@ -102,10 +144,6 @@
                     comienza aquí. Cuéntanos qué quieres conocer
                     y te ayudaremos a organizar tu experiencia.
                 </p>
-
-                <a href="#solicitar-viaje">
-                    Organiza tu viaje
-                </a>
 
                 <a href="tucorordtours.html#destinos">
                     Conoce la isla
@@ -316,10 +354,6 @@
                     Explorar destinos
                 </a>
 
-                <a href="#solicitar-viaje">
-                    Solicitar ayuda con mi viaje
-                </a>
-
             </div>
 
         </section>
@@ -502,10 +536,6 @@
                     a buscar opciones.
                 </p>
 
-                <a href="#solicitar-viaje">
-                    Solicitar mi viaje
-                </a>
-
             </div>
 
         </section>
@@ -540,10 +570,24 @@
                     revisaremos las opciones y te contactaremos.
                 </p>
 
+                <button
+                    type="button"
+                    id="boton-solicitar-viaje"
+                    class="boton-solicitar-viaje"
+                    aria-controls="contenido-formulario-solicitud"
+                    aria-expanded="false"
+                >
+                    Solicitar mi viaje
+                </button>
+
             </div>
 
 
-            <div class="formulario-solicitud-contenido">
+            <div
+                class="formulario-solicitud-contenido"
+                id="contenido-formulario-solicitud"
+                hidden
+            >
 
                 <form
                     id="formulario-solicitud-viaje"
@@ -1530,6 +1574,34 @@
          ========================================== -->
 
     <script src="tucorordtours.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const boton = document.getElementById("boton-solicitar-viaje");
+            const formulario = document.getElementById("contenido-formulario-solicitud");
+
+            if (!boton || !formulario) {
+                return;
+            }
+
+            boton.addEventListener("click", function () {
+                const estaAbierto = boton.getAttribute("aria-expanded") === "true";
+
+                formulario.hidden = estaAbierto;
+                boton.setAttribute("aria-expanded", String(!estaAbierto));
+                boton.textContent = estaAbierto
+                    ? "Solicitar mi viaje"
+                    : "Cerrar formulario";
+
+                if (!estaAbierto) {
+                    formulario.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            });
+        });
+    </script>
 
 </body>
 
