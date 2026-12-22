@@ -1334,209 +1334,52 @@ main p {
         uppercase;
 }
 
-/* ==================================================
-   CONTACTO
-   ================================================== */
-
-#contacto {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 31, 42, 0.98),
-            rgba(13, 57, 68, 0.95)
-        );
-
-    border:
-        1px solid rgba(217, 181, 109, 0.40);
-
-    box-shadow:
-        0 15px 40px rgba(7, 25, 35, 0.20);
-
-    color:
-        var(--color-blanco);
-
-    max-width:
-        1100px;
-
-    width:
-        100%;
-}
-
-#contacto .seccion-etiqueta {
-    color:
-        var(--color-dorado-hover);
-}
-
-#contacto h2 {
-    color:
-        var(--color-blanco);
-
-    font-family:
-        "Bodoni 72",
-        "Didot",
-        "Bodoni MT",
-        Georgia,
-        serif;
-}
-
-#contacto .encabezado-seccion > p:not(.seccion-etiqueta) {
-    color:
-        rgba(255, 255, 255, 0.72);
-}
 
 /* ==============================
-   GRID DE CONTACTO
+   ICONO Y TEXTO DE CONTACTO
    ============================== */
 
-.contacto-grid {
-    display:
-        grid;
-
-    gap:
-        18px;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    margin-top:
-        35px;
-}
-
-.contacto-item {
-    align-items:
-        center;
-
-    background:
-        rgba(255, 255, 255, 0.06);
-
-    border:
-        1px solid rgba(255, 255, 255, 0.10);
-
-    border-radius:
-        20px;
-
-    display:
-        flex;
-
-    gap:
-        15px;
-
-    min-height:
-        110px;
-
-    padding:
-        20px;
-
-    text-align:
-        left;
-
-    min-width:
-        0;
-
-    overflow:
-        hidden;
-
-    transition:
-        background-color 0.3s ease,
-        transform 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.contacto-item:hover {
-    background:
-        rgba(24, 214, 197, 0.08);
-
-    border-color:
-        rgba(217, 181, 109, 0.45);
-
-    transform:
-        translateY(-4px);
-}
-
 .contacto-icono {
-    align-items:
-        center;
+    align-items: center;
+    background: rgba(24, 214, 197, 0.10);
+    border: 1px solid rgba(217, 181, 109, 0.45);
+    border-radius: 50%;
+    color: var(--color-dorado-hover);
+    display: flex;
+    flex: 0 0 48px;
+    font-size: 21px;
+    height: 48px;
+    justify-content: center;
+    width: 48px;
+}
 
-    background:
-        rgba(24, 214, 197, 0.10);
-
-    border:
-        1px solid rgba(217, 181, 109, 0.45);
-
-    border-radius:
-        50%;
-
-    color:
-        var(--color-dorado-hover);
-
-    display:
-        flex;
-
-    flex-shrink:
-        0;
-
-    font-size:
-        21px;
-
-    height:
-        48px;
-
-    justify-content:
-        center;
-
-    width:
-        48px;
+.contacto-item > div {
+    min-width: 0;
 }
 
 .contacto-item h3 {
-    color:
-        var(--color-blanco);
-
-    font-family:
-        "Bodoni 72",
-        "Didot",
-        "Bodoni MT",
-        Georgia,
-        serif;
-
-    font-size:
-        17px;
-
-    margin:
-        0 0 3px;
+    color: var(--color-blanco);
+    font-family: "Bodoni 72", "Didot", "Bodoni MT", Georgia, serif;
+    font-size: 17px;
+    margin: 0 0 3px;
 }
 
 .contacto-item p {
-    color:
-        rgba(255, 255, 255, 0.65) !important;
-
-    font-size:
-        14px;
-
-    margin:
-        0;
-
-    overflow-wrap:
-        anywhere;
+    color: rgba(255, 255, 255, 0.65) !important;
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .contacto-item a {
-    color:
-        var(--color-turquesa-hover) !important;
-
-    font-size:
-        14px;
-
-    overflow-wrap:
-        anywhere;
-
-    word-break:
-        break-word;
+    color: var(--color-turquesa-hover) !important;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .contacto-item a:hover {
-    color:
-        var(--color-dorado-hover) !important;
+    color: var(--color-dorado-hover) !important;
 }
 
 /* ==================================================
@@ -1544,83 +1387,105 @@ main p {
    ================================================== */
 
 .comunidad-item {
-    position:
-        relative;
-
-    min-width:
-        0;
+    min-width: 0;
+    position: relative;
 }
 
 .boton-comunidad {
-    background:
-        transparent;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--color-turquesa-hover);
+    cursor: pointer;
+    display: inline-block;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+    width: auto;
+}
 
-    border:
-        none;
+/* ==================================================
+   CONTACTO
+   ================================================== */
 
-    border-radius:
-        0;
+#contacto {
+    background: linear-gradient(
+        145deg,
+        rgba(7, 31, 42, 0.98),
+        rgba(13, 57, 68, 0.95)
+    );
+    border: 1px solid rgba(217, 181, 109, 0.40);
+    box-shadow: 0 15px 40px rgba(7, 25, 35, 0.20);
+    color: var(--color-blanco);
+    max-width: 1100px;
+    width: 100%;
+}
 
-    box-shadow:
-        none;
+#contacto .seccion-etiqueta {
+    color: var(--color-dorado-hover);
+}
 
-    color:
-        var(--color-turquesa-hover);
+#contacto h2 {
+    color: var(--color-blanco);
+    font-family: "Bodoni 72", "Didot", "Bodoni MT", Georgia, serif;
+}
 
-    cursor:
-        pointer;
+#contacto .encabezado-seccion > p:not(.seccion-etiqueta) {
+    color: rgba(255, 255, 255, 0.72);
+}
 
-    font-family:
-        "Trebuchet MS",
-        Arial,
-        sans-serif;
+/* ==============================
+   GRID DE CONTACTO
+   ============================== */
 
-    font-size:
-        14px;
+.contacto-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 35px;
+}
 
-    font-weight:
-        normal;
-
-    letter-spacing:
-        0;
-
-    margin:
-        0;
-
-    padding:
-        0;
-
-    text-align:
-        left;
-
-    width:
-        auto;
-
+.contacto-item {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 20px;
+    display: flex;
+    gap: 15px;
+    min-height: 110px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 20px;
+    text-align: left;
     transition:
-        color 0.3s ease,
-        transform 0.3s ease;
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.contacto-item:hover {
+    background: rgba(24, 214, 197, 0.08);
+    border-color: rgba(217, 181, 109, 0.45);
+    transform: translateY(-4px);
 }
 
 .boton-comunidad:hover {
-    background:
-        transparent;
-
-    border:
-        none;
-
-    box-shadow:
-        none;
-
-    color:
-        var(--color-dorado-hover);
-
-    transform:
-        translateX(3px);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: var(--color-dorado-hover);
+    transform: translateX(3px);
 }
 
 .boton-comunidad:active {
-    transform:
-        translateX(3px);
+    transform: translateX(3px);
 }
 
 /* ==================================================
