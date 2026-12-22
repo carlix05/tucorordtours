@@ -4251,3 +4251,204 @@ button:focus-visible {
         min-height: 46px;
     }
 }
+
+/* ==================================================
+   CONTACTO — ACABADO PREMIUM
+   Correo, ubicación, comunidad y WhatsApp
+   ================================================== */
+
+#contacto .contacto-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+#contacto .contacto-item {
+    position: relative;
+    min-height: 124px;
+    padding: 24px 22px;
+    gap: 17px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035));
+    border: 1px solid rgba(221, 196, 154, 0.25);
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#contacto .contacto-item:hover {
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
+    border-color: rgba(221, 196, 154, 0.62);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.19);
+    transform: translateY(-5px);
+}
+
+#contacto .contacto-icono {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(221, 196, 154, 0.58);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(221, 196, 154, 0.19), rgba(142, 187, 181, 0.12));
+    color: #ead9b8;
+    font-size: 25px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Icono de sobre más refinado para el correo */
+#contacto .contacto-grid > .contacto-item:nth-child(1) .contacto-icono {
+    font-size: 0;
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(1) .contacto-icono::before {
+    content: "✉";
+    font-family: Georgia, serif;
+    font-size: 29px;
+    line-height: 1;
+}
+
+/* Icono de localización */
+#contacto .contacto-grid > .contacto-item:nth-child(2) .contacto-icono {
+    font-size: 0;
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(2) .contacto-icono::before {
+    content: "⌖";
+    font-size: 34px;
+    line-height: 1;
+}
+
+/* Tipografía y jerarquía de las tarjetas */
+#contacto .contacto-item h3 {
+    margin: 0 0 7px;
+    color: #f5ead6;
+    font-family: "Cormorant Garamond", "Bodoni 72", "Didot", Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+}
+
+#contacto .contacto-item p,
+#contacto .contacto-item a {
+    font-family: "Montserrat", "Avenir Next", Avenir, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+#contacto .contacto-item p {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+#contacto .contacto-item a:not(.boton-comunidad) {
+    color: #c5e2d9 !important;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.25s ease;
+}
+
+#contacto .contacto-item a:not(.boton-comunidad):hover {
+    color: #ead9b8 !important;
+    text-decoration: underline;
+}
+
+/* WhatsApp centrado en la segunda fila en pantallas grandes */
+#contacto .contacto-grid > .contacto-item:nth-child(4) {
+    grid-column: 2;
+    border-color: rgba(37, 211, 102, 0.42);
+    background: linear-gradient(145deg, rgba(37, 211, 102, 0.13), rgba(255, 255, 255, 0.045));
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(4) .contacto-icono {
+    border-color: rgba(37, 211, 102, 0.58);
+    background: linear-gradient(145deg, rgba(37, 211, 102, 0.24), rgba(18, 140, 75, 0.16));
+    color: #65e695;
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(4) a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 2px;
+    padding: 10px 16px;
+    border: 1px solid rgba(37, 211, 102, 0.55);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #25d366, #16a85a);
+    color: #062b19 !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    text-decoration: none;
+    box-shadow: 0 7px 18px rgba(37, 211, 102, 0.20);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(4) a::after {
+    content: "↗";
+    font-size: 15px;
+    line-height: 1;
+}
+
+#contacto .contacto-grid > .contacto-item:nth-child(4) a:hover {
+    color: #042315 !important;
+    filter: brightness(1.07);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.32);
+    transform: translateY(-2px);
+}
+
+/* Comunidad conserva su enlace discreto, sin aspecto de botón */
+#contacto .boton-comunidad {
+    color: #c5e2d9 !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#contacto .boton-comunidad:hover {
+    color: #ead9b8 !important;
+}
+
+/* Tablet: dos columnas equilibradas */
+@media (max-width: 900px) {
+    #contacto .contacto-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #contacto .contacto-grid > .contacto-item:nth-child(4) {
+        grid-column: auto;
+    }
+}
+
+/* Móvil: una columna, sin desplazamientos laterales */
+@media (max-width: 600px) {
+    #contacto .contacto-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    #contacto .contacto-item {
+        min-height: 106px;
+        padding: 18px 16px;
+        border-radius: 18px;
+    }
+
+    #contacto .contacto-icono {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+    }
+
+    #contacto .contacto-item h3 {
+        font-size: 21px;
+    }
+
+    #contacto .contacto-grid > .contacto-item:nth-child(4) {
+        grid-column: 1;
+    }
+
+    #contacto .contacto-grid > .contacto-item:nth-child(4) a {
+        padding: 9px 13px;
+    }
+}
