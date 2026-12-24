@@ -2370,4 +2370,66 @@ document.addEventListener("DOMContentLoaded", function () {
         "TucorordTours: Visor de fotografías preparado correctamente."
     );
 
+
+    const diapositivas = document.querySelectorAll(".hero-slide");
+
+    if (diapositivas.length === 2) {
+
+        const fotos = [
+            "imagenes/134198895868490937.jpg",
+            "imagenes/zonacolonial.jpg",
+            "imagenes/faroacolon.jpg",
+            "imagenes/malecon.jpg"
+        ];
+
+        let indiceFoto = 0;
+        let diapositivaVisible = 0;
+
+        fotos.forEach(function (ruta) {
+            const imagen = new Image();
+            imagen.src = ruta;
+        });
+
+        diapositivas[0].style.backgroundImage =
+            `url("${fotos[indiceFoto]}")`;
+        diapositivas[0].classList.add("hero-slide-visible");
+
+        function mostrarSiguienteFoto() {
+
+            indiceFoto =
+                (indiceFoto + 1) % fotos.length;
+
+            const siguiente =
+                1 - diapositivaVisible;
+
+            const imagen = new Image();
+
+            imagen.onload = function () {
+
+                diapositivas[siguiente].style.backgroundImage =
+                    `url("${fotos[indiceFoto]}")`;
+
+                diapositivas[siguiente].classList.add(
+                    "hero-slide-visible"
+                );
+
+                diapositivas[diapositivaVisible].classList.remove(
+                    "hero-slide-visible"
+                );
+
+                diapositivaVisible = siguiente;
+
+            };
+
+            imagen.src = fotos[indiceFoto];
+
+        }
+
+        window.setInterval(
+            mostrarSiguienteFoto,
+            10000
+        );
+
+    }
+
 });
