@@ -4552,10 +4552,9 @@ button:focus-visible {
 }
 
 
-/* ==================================================
-   PRESENTACIÓN: FOTO MÁS GRANDE EN COMPUTADORAS
-   Mantiene el tamaño existente en móviles.
-   ================================================== */
+/* ==========================================
+   PRESENTACIÓN: AMPLIAR FOTO EN COMPUTADORAS
+   ========================================== */
 
 @media (min-width: 769px) {
     #presentacion {
@@ -4571,11 +4570,5 @@ button:focus-visible {
         object-position: center;
         margin: 25px auto;
         border-radius: 18px;
-        opacity: 1;
-        transition: opacity 0.7s ease;
-    }
-
-    #presentacion #imagen-presentacion.cambiando {
-        opacity: 0.15;
     }
 }
