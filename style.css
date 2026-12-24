@@ -256,12 +256,7 @@ header > p {
     align-items:
         center;
 
-    background-image:
-        linear-gradient(
-            rgba(3, 18, 27, 0.34),
-            rgba(3, 18, 27, 0.48)
-        ),
-        url('imagenes/fotord.jpg');
+    background-color: #071923;
 
     background-position:
         center center;
@@ -2012,47 +2007,60 @@ main p {
         center;
 }
 
-/* Presentación automática: una fotografía grande a la vez */
 .imagenes {
-    display: block;
-    width: min(100%, 1180px);
-    margin: 24px auto 0;
-    padding: 0 12px;
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        22px;
+
+    justify-content:
+        center;
+
+    margin-top:
+        20px;
+
+    width:
+        100%;
 }
 
-.galeria-presentacion-imagen {
-    display: block;
-    width: 100%;
-    height: clamp(300px, 58vw, 650px);
-    max-width: 100%;
-    object-fit: cover;
-    object-position: center;
-    border: 3px solid rgba(255, 255, 255, 0.9);
-    border-radius: 22px;
-    box-shadow: 0 16px 42px rgba(7, 25, 35, 0.20);
-    opacity: 1;
-    transition: opacity 700ms ease-in-out;
+.imagenes img {
+    border:
+        3px solid rgba(255, 255, 255, 0.85);
+
+    border-radius:
+        20px;
+
+    box-shadow:
+        0 10px 28px rgba(7, 25, 35, 0.18);
+
+    height:
+        280px;
+
+    max-width:
+        100%;
+
+    object-fit:
+        cover;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    width:
+        280px;
 }
 
-.galeria-presentacion-imagen.cambiando {
-    opacity: 0;
-}
+.imagenes img:hover {
+    box-shadow:
+        0 18px 40px rgba(7, 25, 35, 0.28);
 
-@media (max-width: 600px) {
-    .imagenes {
-        padding: 0 8px;
-    }
-
-    .galeria-presentacion-imagen {
-        height: 300px;
-        border-radius: 16px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .galeria-presentacion-imagen {
-        transition: none;
-    }
+    transform:
+        scale(1.035)
+        translateY(-4px);
 }
 
 /* ==============================
@@ -4485,36 +4493,60 @@ button:focus-visible {
             display: none !important;
         }
 
-/* Ajustes finales para la presentación automática en todos los tamaños */
-#presentacion-galeria {
-    display: block;
-    width: min(100%, 1180px);
-    margin: 24px auto 0;
-    padding: 0 12px;
+
+/* ==========================================
+   PORTADA: CARRUSEL SUAVE DE FOTOGRAFÍAS
+   Solo se activa en index.html mediante hero-carousel.js.
+   ========================================== */
+
+.hero {
+    isolation: isolate;
 }
 
-#presentacion-galeria .galeria-presentacion-imagen {
-    width: 100%;
-    height: clamp(300px, 58vw, 650px);
-    max-width: 100%;
-    object-fit: cover;
-    border-radius: 22px;
-    transition: opacity 700ms ease-in-out;
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
 }
 
-#presentacion-galeria .galeria-presentacion-imagen.cambiando {
+.hero-slide {
+    position: absolute;
+    inset: 0;
     opacity: 0;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: opacity 3s ease-in-out;
+    will-change: opacity;
 }
 
-@media (max-width: 600px) {
-    #presentacion-galeria .galeria-presentacion-imagen {
-        height: 300px;
-        border-radius: 16px;
-    }
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(3, 18, 27, 0.38),
+        rgba(3, 18, 27, 0.52)
+    );
+}
+
+.hero-slide-visible {
+    opacity: 1;
+}
+
+.hero::before {
+    z-index: 1;
+}
+
+.hero_content {
+    z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #presentacion-galeria .galeria-presentacion-imagen {
+    .hero-slide {
         transition: none;
     }
 }
