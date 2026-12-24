@@ -1,6 +1,86 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     /* ==========================================
+       PRESENTACIÓN AUTOMÁTICA DE LA GALERÍA
+       ========================================== */
+
+    const imagenPresentacion =
+        document.getElementById("imagen-presentacion");
+
+    if (imagenPresentacion) {
+        const fotosPresentacion = [
+            {
+                src: "imagenes/134198895868490937.jpg",
+                alt: "Paisaje de República Dominicana"
+            },
+            {
+                src: "imagenes/pexels-droneafrica-34109832.jpg",
+                alt: "Vista aérea de República Dominicana"
+            },
+            {
+                src: "imagenes/pexels-iryna-mukovnykova-137932590-20459428.jpg",
+                alt: "Paisaje natural de República Dominicana"
+            },
+            {
+                src: "imagenes/pexels-mufasa-800721.jpg",
+                alt: "Paisaje tropical de República Dominicana"
+            }
+        ];
+
+        let indicePresentacion = 0;
+        let temporizadorPresentacion = null;
+
+        // Precarga las fotografías para que el cambio sea más fluido.
+        fotosPresentacion.forEach(function (foto) {
+            const precarga = new Image();
+            precarga.src = foto.src;
+        });
+
+        function cambiarFotoPresentacion() {
+            indicePresentacion =
+                (indicePresentacion + 1) % fotosPresentacion.length;
+
+            imagenPresentacion.classList.add("cambiando");
+
+            window.setTimeout(function () {
+                imagenPresentacion.src =
+                    fotosPresentacion[indicePresentacion].src;
+
+                imagenPresentacion.alt =
+                    fotosPresentacion[indicePresentacion].alt;
+
+                imagenPresentacion.onload = function () {
+                    imagenPresentacion.classList.remove("cambiando");
+                };
+
+                // Evita que la imagen quede transparente si ya estaba en caché.
+                if (imagenPresentacion.complete) {
+                    imagenPresentacion.classList.remove("cambiando");
+                }
+            }, 700);
+        }
+
+        temporizadorPresentacion = window.setInterval(
+            cambiarFotoPresentacion,
+            4500
+        );
+
+        // Pausa el cambio cuando la pestaña no está visible.
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+                window.clearInterval(temporizadorPresentacion);
+            } else {
+                window.clearInterval(temporizadorPresentacion);
+                temporizadorPresentacion = window.setInterval(
+                    cambiarFotoPresentacion,
+                    4500
+                );
+            }
+        });
+    }
+
+
+    /* ==========================================
        DESTINOS
        ========================================== */
 
